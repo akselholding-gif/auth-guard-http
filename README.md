@@ -32,8 +32,8 @@ Copy `auth_guard.py` into your project directory (no `pip install` or third-part
                 return
 
             qs = parse_qs(urlparse(self.path).query)
-            device = auth_guard.safe_device(qs.get("device", [None]))
-            index = auth_guard.safe_int(qs.get("index", [None]), min_val=1, max_val=1000)
+            device = auth_guard.safe_device(qs.get("device", [None])[0])
+            index = auth_guard.safe_int(qs.get("index", [None])[0], min_val=1, max_val=1000)
 
             if device is None or index is None:
                 self.send_response(400)
